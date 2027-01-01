@@ -1,0 +1,26 @@
+// Browser-local comfort preferences; account IDs keep different readers separate.
+export const defaults={sound:false,volume:25,ambientVolume:25,yawn:true,snore:true,happy:true,automatic:false,quiet:true,bedtime:true,room:'library',gardenName:'My reading garden',night:false,watered:'',best:0};
+export function comfortPrefs(id){try{return {...defaults,...JSON.parse(localStorage.getItem('bookly-comfort-'+id)||'{}')}}catch{return {...defaults}}}
+export function saveComfort(id,patch){const v={...comfortPrefs(id),...patch};localStorage.setItem('bookly-comfort-'+id,JSON.stringify(v));return v;}
+let audio;const layers=new Map();let generation=0;
+// Short original synthesized sound effects, with soft attack/release to avoid clicks.
+export async function soundEffect(kind,prefs,species='chick',reading=false){
+ if(!prefs.sound||(reading&&prefs.quiet)||!prefs.volume||((kind==='yawn'&&!prefs.yawn)||(kind==='sleep'&&!prefs.snore)||(!['yawn','sleep'].includes(kind)&&!prefs.happy)))return;
+ const AC=globalThis.AudioContext||globalThis.webkitAudioContext;if(!AC)return;
+ audio??=new AC();await audio.resume();const start=audio.currentTime,base={chick:620,bunny:480,cat:350,bear:180,fox:410,owl:250,panda:210,penguin:520,dino:160}[species]||440;
+ const notes=kind==='sleep'?[[0,1.2,.45,.3],[1.5,1.1,.3,.5]]:kind==='yawn'?[[0,.85,.65,.25]]:kind==='sing'?[[0,.35,1,1],[.4,.35,1.25,1.25],[.8,.5,1.5,1.5]]:kind==='feed'||kind==='drink'?[[0,.12,.6,.3],[.18,.12,.8,.4]]:kind==='kiss'?[[0,.2,1.5,.5]]:kind==='walk'||kind==='jump'?[[0,.1,.7,1.1],[.2,.1,.7,1.1]]:[[0,.18,1,1.4],[.22,.2,1.2,1.65],[.46,.24,1.4,.9]];
+ for(const [delay,dur,a,b] of notes){const o=audio.createOscillator(),g=audio.createGain(),t=start+delay;o.type=kind==='sleep'?'triangle':'sine';o.frequency.setValueAtTime(base*a,t);o.frequency.exponentialRampToValueAtTime(base*b,t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,prefs.volume/100*.09),t+.06);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+dur+.02);}
+}
+// Each ambience has its own loop and gain; master volume is shared safely.
+export function ambientState(){return [...layers.keys()];}
+export function setAmbientVolume(volume){for(const {gain} of layers.values())gain.gain.value=Math.max(0,Math.min(100,volume))/100*.65/Math.max(1,layers.size);}
+function removeLayer(kind){const layer=layers.get(kind);if(!layer)return;try{layer.source.stop()}catch{}layer.source.disconnect();layer.gain.disconnect();layers.delete(kind);}
+export function stopAmbient(){generation++;for(const kind of layers.keys())removeLayer(kind);}
+export async function startAmbient(kind,volume){stopAmbient();return toggleAmbient(kind,volume);}
+export async function toggleAmbient(kind,volume){if(layers.has(kind)){removeLayer(kind);setAmbientVolume(volume);return;}const AC=globalThis.AudioContext||globalThis.webkitAudioContext;if(!AC)return;const token=generation;audio??=new AC();await audio.resume();if(token!==generation||layers.has(kind))return;const n=audio.sampleRate*8,b=audio.createBuffer(1,n,audio.sampleRate),d=b.getChannelData(0);let last=0;for(let i=0;i<n;i++){const t=i/audio.sampleRate,noise=Math.random()*2-1;last=.97*last+.03*noise;const fade=Math.min(1,i/500,(n-i-1)/500);let sample;switch(kind){case 'piano':{const notes=[261.63,329.63,392,440,392,329.63,293.66,261.63],f=notes[Math.floor(t)%8],phase=t%1;sample=.15*(Math.sin(2*Math.PI*f*phase)+.2*Math.sin(4*Math.PI*f*phase))*Math.exp(-4*phase)*Math.min(1,phase*50);break;}case 'birds':sample=Math.sin(2*Math.PI*(1600+220*Math.sin(t*11))*t)*.12*Math.max(0,Math.sin(t*4))**14;break;case 'forest':sample=last*.65+Math.sin(2*Math.PI*1900*t)*.025*Math.max(0,Math.sin(t*3))**20;break;case 'wind':sample=last*(.5+.4*Math.sin(t*1.2));break;case 'stream':sample=last*.5+noise*.045*(1+Math.sin(t*9));break;case 'cafe':sample=last*.45;break;case 'rain':sample=last*.6+noise*.08;break;case 'ocean':sample=last*(.5+.4*Math.sin(i/n*Math.PI*2));break;default:sample=last*.8+(Math.random()<.001?.25:0);}d[i]=sample*fade;}const source=audio.createBufferSource(),gain=audio.createGain();source.buffer=b;source.loop=true;source.connect(gain).connect(audio.destination);layers.set(kind,{source,gain});setAmbientVolume(volume);source.start();}
+export function friendship(minutes){const xp=Math.max(0,Math.floor(Number(minutes)||0));return {xp,level:Math.min(5,1+Math.floor(xp/100)),progress:xp>=400?100:xp%100};}
+export function shuffledPairs(random=Math.random,count=4){const symbols=['🌷','🌙','📚','💗','🐥','☕','⭐','🌿'].slice(0,[4,6,8].includes(count)?count:4),cards=[...symbols,...symbols];for(let i=cards.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[cards[i],cards[j]]=[cards[j],cards[i]];}return cards;}
+
+// Shuffle by legal moves so every puzzle can be solved.
+export function movePuzzle(board,index){const z=board.indexOf(0);if(!Number.isInteger(index)||index<0||index>8||Math.abs(Math.floor(index/3)-Math.floor(z/3))+Math.abs(index%3-z%3)!==1)return board;const next=[...board];[next[z],next[index]]=[next[index],next[z]];return next;}
+export function makePuzzle(random=Math.random){let board=[1,2,3,4,5,6,7,8,0];for(let i=0;i<35;i++){const moves=board.map((_,j)=>movePuzzle(board,j)).filter(x=>x!==board);board=moves[Math.floor(random()*moves.length)];}return board;}
