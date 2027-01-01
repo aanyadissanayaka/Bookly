@@ -1,0 +1,16 @@
+{
+  "name": "bookly",
+  "version": "5.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Bookly reading and study companion",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node backend/server.mjs",
+    "test": "node --test tests/api.test.mjs tests/ui-render.test.mjs tests/ui-integration.test.mjs tests/security.test.mjs tests/regression.test.mjs tests/uat.test.mjs tests/reading-space.test.mjs tests/comfort.test.mjs",
+    "test:ui": "python tests/ui_test.py",
+    "test:integration": "node --test tests/ui-integration.test.mjs"
+  }
+}

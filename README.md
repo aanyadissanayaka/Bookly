@@ -1,204 +1,127 @@
-# 📚 Bookly
+# Bookly
 
-**Bookly** is a responsive reading planner application built with Flutter and Dart.  
-It provides a simple and calm space for readers to organize their books, track reading progress, manage reading goals, and save notes and quotes.
+A personal reading, journaling and study management application designed to make reading, learning and daily productivity more enjoyable.
 
-Designed with a warm cream and olive-green visual system, Bookly focuses on a clean and distraction-free reading experience across web and mobile layouts.
+## Features
 
-🌐 **Live Demo:** https://genuine-meringue-200827.netlify.app/
+- Personal book library and reading progress tracking
+- PDF uploads, built-in reader and bookmarks
+- Reading sessions, timers and daily goals
+- Reading journal with photos, emojis and stickers
+- Study planner, focus timer and calendar
+- Book collection and lending management
+- Reading analytics and downloadable reports
+- Community posts, reactions, comments and notifications
+- Customizable animated reading companions
+- Companion interactions, sound effects and relaxation games
+- Lavender, Sage, Peach and Dark themes
+- Profile customization and avatar selection
+- Responsive layouts and accessible navigation
+- Local database backup and recovery options
 
----
+## Technology Stack
 
-## ✨ Features
+| Layer | Technology |
+| --- | --- |
+| Frontend | HTML, CSS, JavaScript |
+| Backend | Node.js |
+| Database | SQLite |
+| API | REST API |
+| PDF Reader | PDF.js |
+| Mobile Wrapper | Flutter, Dart |
+| Browser Automation | Playwright |
+| Testing | Node.js Test Runner |
+| Version Control | Git, GitHub |
 
-- 📖 Personal book library
-- ➕ Add books to the library
-- 🔍 Search books
-- 📊 Track reading progress
-- ⏱️ Reading session timer
-- 🎯 Daily reading goals
-- 🔥 Reading streak tracking
-- 📈 Reading statistics
-- 📝 Save notes and quotes
-- 👤 Editable reader profile
-- ⚙️ Reading preferences and settings
-- 📱 Responsive layouts for web and mobile
-- 💾 Local data persistence
+## Getting Started
 
----
+### Requirements
 
-## 🖥️ Preview
+- Node.js 22.13 or newer
+- Google Chrome or Microsoft Edge
 
-### Home
-
-![Bookly Home](screenshots/home.png)
-
-### Library
-
-![Bookly Library](screenshots/library.png)
-
-### Book Details & Reading Progress
-
-![Book Details](screenshots/book-detail.png)
-
-### Notes & Quotes
-
-![Notes and Quotes](screenshots/notes-quotes.png)
-
----
-
-## 📸 More Screens
-
-### Reading Statistics
-
-![Reading Statistics](screenshots/reading-statistics.png)
-
-### Profile
-
-![Bookly Profile](screenshots/profile.png)
-
-### Preferences
-
-![Bookly Preferences](screenshots/preferences.png)
-
----
-
-## 🛠️ Built With
-
-- **Flutter** — UI framework
-- **Dart** — Programming language
-- **Material 3** — Interface components and styling
-- **SharedPreferences** — Local data persistence
-- **Netlify** — Web deployment
-- **Git & GitHub** — Version control and source hosting
-
----
-
-## 📂 Project Structure
-
-```text
-lib/
-├── data/
-│   ├── book_storage.dart
-│   ├── mock_books.dart
-│   └── reading_tracker.dart
-│
-├── models/
-│   └── book.dart
-│
-├── screens/
-│   ├── add_book_screen.dart
-│   ├── book_screen.dart
-│   ├── home_screen.dart
-│   ├── library_screen.dart
-│   ├── notes_quotes_screen.dart
-│   ├── preferences_screen.dart
-│   ├── profile_screen.dart
-│   ├── reading_screen.dart
-│   ├── settings_screen.dart
-│   └── splash_screen.dart
-│
-├── theme/
-│   └── app_theme.dart
-│
-├── utils/
-│   └── app_colors.dart
-│
-├── widgets/
-│   ├── book_card.dart
-│   ├── bookly_background.dart
-│   ├── bottom_nav_bar.dart
-│   ├── progress_bar.dart
-│   └── search_bar.dart
-│
-└── main.dart
-```
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-Make sure Flutter is installed on your system.
-
-Check your Flutter installation:
-
-```bash
-flutter doctor
-```
-
-### Installation
+### Run the Application
 
 Clone the repository:
 
-```bash
-git clone https://github.com/aanyadissanayaka/Bookly.git
-```
+    git clone https://github.com/aanyadissanayaka/Bookly.git
 
-Move into the project directory:
+Open the project directory:
 
-```bash
-cd Bookly
-```
+    cd Bookly
 
-Install dependencies:
+Start the application:
 
-```bash
-flutter pub get
-```
+    node backend/server.mjs
 
-Run Bookly in Chrome:
+Alternatively, Windows users can run START_BOOKLY.bat.
 
-```bash
-flutter run -d chrome
-```
+Open the application at:
 
----
+http://127.0.0.1:4173
 
-## 🌐 Web Build
+Create an account to begin using Bookly.
 
-To create a production web build:
+## Software Testing
 
-```bash
-flutter build web
-```
+Testing includes functional, API, database, integration, security, regression, UI and end-to-end browser scenarios.
 
-The generated web application will be available inside:
+### Recorded Automation Results
 
-```text
-build/web
-```
+| Test Suite | Executed | Passed | Failed |
+| --- | ---: | ---: | ---: |
+| Node.js | 146 | 146 | 0 |
+| Playwright | 22 | 22 | 0 |
+| Total | 168 | 168 | 0 |
 
----
+Recorded automated test pass rate: 100%.
 
-## 🎨 Design
+### Run Tests
 
-Bookly uses a calm reading-inspired interface built around:
+On Windows:
 
-- Warm cream backgrounds
-- Olive and sage green accents
-- Soft rounded cards
-- Clear visual hierarchy
-- Minimal, distraction-free layouts
-- Responsive interfaces for different screen sizes
+- RUN_TESTS.bat
+- RUN_BROWSER_TESTS.bat
 
----
+### Testing Documentation
 
-## 💡 Project Purpose
+- [Test Plan](docs/testing/Test_Plan.pdf)
+- [Manual Test Cases](docs/testing/Test_Cases.xlsx)
+- [Defect Report](docs/testing/Defect_Report.xlsx)
+- [Automation Test Cases](docs/testing/Automation_Test_Cases.xlsx)
+- [Automation Test Report](docs/testing/Automation_Test_Report.pdf)
+- [Test Summary Report](docs/testing/Test_Summary_Report.pdf)
 
-Bookly was developed as a portfolio project to demonstrate practical Flutter development, responsive UI implementation, reusable component design, local state and data persistence, and user-focused application design.
+The manual test workbook includes 43 designed scenarios.
+Manual execution results are recorded separately from automated results.
 
----
+## Project Structure
 
-## 👩‍💻 Developer
+    Bookly/
+    ├── backend/
+    ├── public/
+    ├── flutter_mobile/
+    ├── tests/
+    ├── docs/
+    │   └── testing/
+    ├── package.json
+    └── README.md
 
-**Aanya Dissanayaka**
+## Data Privacy
 
-GitHub: https://github.com/aanyadissanayaka
+Bookly stores user data locally using SQLite.
+Personal databases, uploaded files, credentials and backups are excluded from version control.
 
----
+## Project Scope
 
-## 📄 License
+Bookly is designed for local use. Community features operate between users on the same server.
 
-This project was created for educational and portfolio purposes.
+The optional Flutter wrapper has not been independently verified on Android. Production deployment and full cross-browser certification are outside the current testing scope.
+
+## Version History
+
+The original Flutter implementation is preserved under the v1.0-flutter Git tag.
+
+## Developer
+
+Aanya Dissanayaka
