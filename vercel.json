@@ -1,0 +1,19 @@
+{
+  "framework": null,
+  "buildCommand": "echo Bookly static assets ready",
+  "outputDirectory": "public",
+  "rewrites": [
+    {"source": "/api/:path*", "destination": "/api/index"},
+    {"source": "/(login|register|dashboard|library|discover|reading|journal|goals|calendar|study|collection|analytics|community|settings|companion|garden|relax)", "destination": "/index.html"},
+    {"source": "/reader/:id", "destination": "/index.html"},
+    {"source": "/library/book/:id", "destination": "/index.html"}
+  ],
+  "headers": [
+    {"source": "/(.*)", "headers": [
+      {"key":"X-Content-Type-Options","value":"nosniff"},
+      {"key":"Referrer-Policy","value":"no-referrer"},
+      {"key":"X-Frame-Options","value":"DENY"},
+      {"key":"Content-Security-Policy","value":"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self'; worker-src 'self'; font-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'"}
+    ]}
+  ]
+}
